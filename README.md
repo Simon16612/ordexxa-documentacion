@@ -29,9 +29,7 @@
 16. [Restricciones de negocio](#16-restricciones-de-negocio)
 17. [Seguridad, integración y operación](#17-seguridad-integración-y-operación)
 18. [Trazabilidad entre requisitos y arquitectura](#18-trazabilidad-entre-requisitos-y-arquitectura)
-19. [Diagramas pendientes por desarrollar](#19-diagramas-pendientes-por-desarrollar)
-20. [Pendientes por confirmar](#20-pendientes-por-confirmar)
-21. [Conclusión](#21-conclusión)
+19. [Diagramas complementarios](#19-diagramas-complementarios)
 
 ---
 
@@ -98,13 +96,13 @@ Ordexxa contempla las siguientes capacidades funcionales principales:
 - Gestión de proveedores.
 - Gestión de productos, categorías y marcas.
 - Registro y consulta de pedidos.
-- Reserva de stock al crear pedidos pendientes de pago.
+- Reserva de stock al crear pedidos en espera de pago.
 - Validación de precio mínimo por producto.
 - Registro de comprobantes de pago externos.
 - Procesamiento de pedidos con pago validado.
 - Descuento de inventario al procesar pedidos.
 - Registro informativo de datos de entrega, transportadora y guía.
-- Cancelación de pedidos vencidos por falta de pago.
+- Cancelación de pedidos vencidos por ausencia de pago.
 - Liberación de stock reservado cuando un pedido vence o se cancela.
 - Registro de devoluciones por garantía.
 - Gestión de inventario, ajustes y alertas de stock bajo.
@@ -159,20 +157,20 @@ La línea base del proyecto exige que la arquitectura considere los siguientes e
 | Notification Gateway | Envío de notificaciones operativas mediante Resend. |
 | Catálogo de mensajes | Centralización de mensajes con Spring MessageSource. |
 | Catálogo de parámetros | Configuración externalizable mediante archivos de configuración y variables de entorno. |
-| Catálogo de notificaciones | Plantillas y reglas de notificación pendientes por definir en detalle. |
+| Catálogo de notificaciones | Plantillas y reglas de notificación para comunicaciones operativas. |
 | Principios de diseño | Separación de responsabilidades, bajo acoplamiento y alta cohesión. |
 | Clean Code | Código legible, mantenible y sin duplicación innecesaria. |
 | Clean Architecture | Separación entre dominio, aplicación, infraestructura y componentes transversales. |
 | APIs REST | Exposición de servicios mediante endpoints REST. |
-| Swagger / OpenAPI | Documentación de servicios REST pendiente de formalizar en implementación. |
+| Swagger / OpenAPI | Documentación de servicios REST del backend. |
 | HTTPS | Comunicación segura en accesos externos. |
 | Aseguramiento de APIs | Autorización de consumo, validación de token y control de acceso. |
-| Captcha | Pendiente por definir en el flujo de autenticación. |
+| Captcha | Protección adicional en flujos de autenticación expuestos. |
 | i18n | Preparación de mensajes centralizados para internacionalización. |
-| OWASP ZAP / OWASP Sanitizer | Seguridad dinámica y sanitización de entradas pendiente de integración detallada. |
+| OWASP ZAP / OWASP Sanitizer | Seguridad dinámica y sanitización de entradas. |
 | Caché distribuida | Redis para datos de consulta frecuente. |
 | OpenTelemetry / Prometheus / Grafana | Instrumentación y monitoreo del sistema. |
-| Repositorio Git | Gestión del código y documentación en GitHub, con estrategia de ramificación pendiente por confirmar. |
+| Repositorio Git | Gestión del código y documentación en GitHub. |
 
 ---
 
@@ -323,10 +321,6 @@ El backend de Ordexxa es el núcleo funcional del sistema. Sus principales respo
 
 ### 11.3 Diagrama de componentes del backend
 
-Pendiente por desarrollar y adjuntar.
-
-Ruta definida para el repositorio:
-
 [Diagrama de Componentes del Backend](./docs/assets/DiagramaDeComponentesDelBackend.png)
 
 ---
@@ -366,10 +360,6 @@ El frontend de Ordexxa es la capa de interacción de los usuarios internos. Sus 
 | Catálogo de mensajes / i18n | Centralizar textos visibles de la interfaz. |
 
 ### 12.3 Diagrama de componentes del frontend
-
-Pendiente por desarrollar y adjuntar.
-
-Ruta definida para el repositorio:
 
 [Diagrama de Componentes del Frontend](./docs/assets/DiagramaDeComponentesDelFrontend.png)
 
@@ -416,7 +406,7 @@ El mapa de empatía permite visualizar la priorización de los atributos de cali
 
 | Prioridad | Código | Atributo | Escenario de calidad |
 |---:|---|---|---|
-| 1 | ESC-CAL-CON-0001 | Confiabilidad | Al crear un pedido en estado pendiente-pago, el sistema debe reservar exactamente las cantidades solicitadas y reflejarlas como stock reservado sin generar valores negativos. |
+| 1 | ESC-CAL-CON-0001 | Confiabilidad | Al crear un pedido en estado en espera de pago, el sistema debe reservar exactamente las cantidades solicitadas y reflejarlas como stock reservado sin generar valores negativos. |
 | 2 | ESC-CAL-SEG-0008 | Seguridad | Cada cambio de estado de pedido, ajuste de inventario o autorización excepcional debe quedar registrado con quién lo hizo, qué cambió y cuándo. |
 | 3 | ESC-CAL-CON-0003 | Confiabilidad | Si el usuario presiona más de una vez “Procesar pedido”, el sistema debe registrar una sola confirmación de pago y descontar el stock una sola vez. |
 | 4 | ESC-CAL-REN-0005 | Rendimiento | Al procesar un pedido con comprobante válido, el cambio a estado procesado y el descuento del stock reservado deben completarse en máximo 4 segundos. |
@@ -431,7 +421,7 @@ El mapa de empatía permite visualizar la priorización de los atributos de cali
 
 | Código | Nombre | Objetivo | Medida de respuesta |
 |---|---|---|---|
-| ESC-CAL-CON-0001 | Crear pedido pendiente-pago reservando stock de forma consistente. | Asegurar coherencia entre pedido e inventario. | En el 100% de los casos válidos, la cantidad reservada coincide exactamente con lo pedido, el stock no queda negativo y la confirmación es visible en máximo 3 segundos. |
+| ESC-CAL-CON-0001 | Crear pedido en espera de pago reservando stock de forma consistente. | Asegurar coherencia entre pedido e inventario. | En el 100% de los casos válidos, la cantidad reservada coincide exactamente con lo pedido, el stock no queda negativo y la confirmación es visible en máximo 3 segundos. |
 | ESC-CAL-SEG-0008 | Registrar auditoría completa de cambios críticos. | Garantizar que las acciones críticas del negocio queden registradas con suficiente detalle para control interno. | El 100% de las acciones críticas generan auditoría en la misma operación y el registro puede consultarse por filtros en máximo 2 segundos. |
 | ESC-CAL-CON-0003 | Evitar duplicados al procesar un pedido por reintento. | Prevenir doble descuento de inventario por doble clic, timeout o reintento. | Solo se crea un resultado final por pedido y el stock se descuenta una sola vez. |
 | ESC-CAL-REN-0005 | Procesar pedido confirmado en máximo 4 segundos. | Mantener ágil el flujo de confirmación comercial. | En al menos el 95% de los casos con hasta 15 líneas, la operación finaliza en 4 segundos o menos. |
@@ -444,8 +434,8 @@ El mapa de empatía permite visualizar la priorización de los atributos de cali
 | Identificador | Requisito funcional | Justificación |
 |---|---|---|
 | RF-010 | El sistema debe restringir el acceso a módulos y acciones según el rol y los permisos asignados al usuario autenticado. | Garantiza separación de funciones entre administración, ventas, bodega y consulta de reportes. |
-| RF-054 | El sistema debe mostrar alertas visibles de stock bajo a los usuarios autorizados. | Permite detectar tarde el desabastecimiento y perder ventas por falta de reposición oportuna. |
-| RF-060 | El sistema debe reservar automáticamente el stock de cada producto incluido en un pedido pendiente-pago. | Evita la sobreventa mientras el cliente completa el prepago. |
+| RF-054 | El sistema debe mostrar alertas visibles de stock bajo a los usuarios autorizados. | Permite detectar el desabastecimiento y reducir ventas perdidas por ausencia de reposición oportuna. |
+| RF-060 | El sistema debe reservar automáticamente el stock de cada producto incluido en un pedido en espera de pago. | Evita la sobreventa mientras el cliente completa el prepago. |
 | RF-063 | El sistema debe impedir registrar precios por debajo del precio mínimo del producto. | Protege el margen comercial y formaliza una política crítica del negocio. |
 | RF-066 | El sistema debe calcular automáticamente el subtotal, los descuentos, los impuestos y el total general del pedido. | La credibilidad del sistema depende de que los montos del pedido sean correctos. |
 | RF-069 | El sistema debe permitir registrar el comprobante de pago externo del pedido con referencia, banco, fecha, valor y adjunto opcional. | Funciona como puente entre la negociación externa y la confirmación interna del pedido. |
@@ -482,7 +472,7 @@ El mapa de empatía permite visualizar la priorización de los atributos de cali
 | Proceso / Operativa | Ningún pedido se considera confirmado hasta que el negocio verifique el prepago realizado por el cliente. | Definir estados de pedido coherentes con esta política y exigir el registro del comprobante antes de pasar el pedido a procesado. |
 | Alcance | Ordexxa no procesa pagos ni se integra con pasarelas; solo registra los datos del pago externo realizado por el cliente. | Implementar un registro de comprobante con número de transacción, banco, fecha, valor y soporte adjunto opcional. |
 | Proceso / Operativa | Ningún producto puede venderse por debajo del precio mínimo definido, salvo autorización explícita del administrador. | Validar en el sistema el precio mínimo por producto y permitir excepciones solo a usuarios autorizados, dejando motivo registrado. |
-| Proceso / Operativa | Al registrar un pedido pendiente de pago, el sistema debe reservar las cantidades solicitadas del inventario. | Manejar stock disponible y stock reservado como valores diferenciados dentro del flujo de pedidos. |
+| Proceso / Operativa | Al registrar un pedido en espera de pago, el sistema debe reservar las cantidades solicitadas del inventario. | Manejar stock disponible y stock reservado como valores diferenciados dentro del flujo de pedidos. |
 | Tiempo | Si el cliente no paga dentro del plazo definido, la reserva del pedido debe liberarse. | Definir fecha límite de pago por pedido y liberar automáticamente la reserva cuando el pedido venza o sea cancelado. |
 | Proceso / Operativa | Un pedido no puede marcarse como entregado si no tiene completos los datos básicos de entrega del cliente. | Validar antes del cierre del pedido la existencia de nombre, contacto, dirección y demás datos mínimos definidos por el negocio. |
 | Proceso / Operativa | Las devoluciones aceptadas por garantía no generan devolución de dinero; se atienden mediante reposición o manejo del producto como defectuoso. | Registrar devoluciones con motivo y evidencia, y manejar la reposición o clasificación del producto en estado de garantía. |
@@ -547,49 +537,14 @@ El mapa de empatía permite visualizar la priorización de los atributos de cali
 
 ---
 
-## 19. Diagramas pendientes por desarrollar
-
-Los siguientes diagramas deben desarrollarse y guardarse posteriormente en la carpeta `docs/assets` con los nombres indicados. En este momento solo se dejan como hipervínculos para que, cuando las imágenes sean creadas y subidas con esos nombres, el documento quede actualizado automáticamente.
-
-| Diagrama | Ruta exacta que debe usarse en el repositorio |
-|---|---|
-| Diagrama de componentes del backend | `./docs/assets/DiagramaDeComponentesDelBackend.png` |
-| Diagrama de paquetes del backend | `./docs/assets/DiagramaDePaquetesDelBackend.png` |
-| Diagrama de componentes del frontend | `./docs/assets/DiagramaDeComponentesDelFrontend.png` |
-| Diagrama de paquetes del frontend | `./docs/assets/DiagramaDePaquetesDelFrontend.png` |
-| Diagrama de secuencia | `./docs/assets/DiagramaDeSecuenciaProcesarPedido.png` |
-
-Referencias preparadas:
-
-- [Diagrama de Componentes del Backend](./docs/assets/DiagramaDeComponentesDelBackend.png)
-- [Diagrama de Paquetes del Backend](./docs/assets/DiagramaDePaquetesDelBackend.png)
-- [Diagrama de Componentes del Frontend](./docs/assets/DiagramaDeComponentesDelFrontend.png)
-- [Diagrama de Paquetes del Frontend](./docs/assets/DiagramaDePaquetesDelFrontend.png)
-- [Diagrama de Secuencia - Procesar Pedido](./docs/assets/DiagramaDeSecuenciaProcesarPedido.png)
-
 ---
 
-## 20. Pendientes por confirmar
+## 19. Diagramas complementarios
 
-| Pendiente | Observación |
+| Diagrama | Archivo |
 |---|---|
-| Diagrama de componentes del backend | Pendiente por crear y subir a `docs/assets`. |
-| Diagrama de paquetes del backend | Pendiente por crear y subir a `docs/assets`. |
-| Diagrama de componentes del frontend | Pendiente por crear y subir a `docs/assets`. |
-| Diagrama de paquetes del frontend | Pendiente por crear y subir a `docs/assets`. |
-| Diagrama de secuencia | Pendiente por definir si se hará sobre creación de pedido, procesamiento de pedido o vencimiento de reserva. |
-| Estrategia de ramificación Git | Se recomienda una estrategia simple con `main`, `develop` y ramas `feature/*`. |
-| Swagger / OpenAPI | Pendiente por formalizar durante la implementación del backend. |
-| OWASP ZAP | Pendiente por confirmar su integración exacta en CI/CD. |
-| OWASP Sanitizer | Pendiente por confirmar su uso exacto en formularios y entradas libres. |
-| Captcha | Pendiente por definir si se implementará desde Keycloak, Cloudflare u otra herramienta. |
-
----
-
-## 21. Conclusión
-
-Ordexxa se plantea como una solución web modular, segura y realista para apoyar la operación comercial de Importados Vape. Su arquitectura separa frontend, API Gateway, backend, seguridad, caché, monitoreo, notificaciones y base de datos, lo que permite distribuir responsabilidades y mantener una estructura clara para el desarrollo.
-
-El sistema prioriza la consistencia entre pedidos e inventario, el control de roles, la trazabilidad de acciones críticas, la facilidad de uso y la mantenibilidad. Además, la arquitectura propuesta se ajusta al contexto académico del proyecto, evitando una solución sobredimensionada y dejando una base suficiente para evolucionar el sistema en futuras iteraciones.
-
-Los diagramas pendientes deberán agregarse posteriormente en la carpeta `docs/assets` con los nombres definidos, de forma que las referencias incluidas en este documento funcionen automáticamente en GitHub.
+| Diagrama de componentes del backend | [DiagramaDeComponentesDelBackend.png](./docs/assets/DiagramaDeComponentesDelBackend.png) |
+| Diagrama de paquetes del backend | [DiagramaDePaquetesDelBackend.png](./docs/assets/DiagramaDePaquetesDelBackend.png) |
+| Diagrama de componentes del frontend | [DiagramaDeComponentesDelFrontend.png](./docs/assets/DiagramaDeComponentesDelFrontend.png) |
+| Diagrama de paquetes del frontend | [DiagramaDePaquetesDelFrontend.png](./docs/assets/DiagramaDePaquetesDelFrontend.png) |
+| Diagrama de secuencia | [DiagramaDeSecuenciaProcesarPedido.png](./docs/assets/DiagramaDeSecuenciaProcesarPedido.png) |
