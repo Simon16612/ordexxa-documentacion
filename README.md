@@ -241,7 +241,7 @@ La arquitectura de referencia tecnológica presenta la selección concreta de pl
 |---|---|---|
 | Frontend Web Ordexxa | React 18 + Vite 5 + TypeScript | Interfaz web del sistema. |
 | API Gateway | Spring Cloud Gateway 4.1.x | Enrutamiento, filtros y control de acceso hacia APIs. |
-| Ordexxa Back End | Spring Boot 3.3.x + Java 21 LTS | Núcleo de lógica de negocio, APIs REST, validaciones y transacciones. |
+| Ordexxa Back End | Spring Boot 3.3.x + Java 26 | Núcleo de lógica de negocio, APIs REST, validaciones y transacciones. |
 | Message Catalog | Spring MessageSource | Centralización de mensajes del sistema. |
 | Ordexxa Database SQL | PostgreSQL 16.x | Modelo relacional del sistema. |
 
@@ -251,7 +251,7 @@ La arquitectura de referencia tecnológica presenta la selección concreta de pl
 |---|---|
 | IntelliJ IDEA | Desarrollo del backend. |
 | Visual Studio Code | Desarrollo del frontend. |
-| Java 21 LTS | Lenguaje principal del backend. |
+| Java 26 | Lenguaje principal del backend. |
 | TypeScript 5.x | Lenguaje principal del frontend. |
 | Apache Maven 3.9.x | Gestión de dependencias del backend. |
 | npm 10.x | Gestión de dependencias del frontend. |
@@ -274,7 +274,7 @@ El usuario accede al sistema desde un navegador. La capa de Cloudflare protege y
 | Aplicación frontend | React + Vite + TypeScript. |
 | Entrada a servicios | Spring Cloud Gateway. |
 | Identidad | Keycloak. |
-| Lógica de negocio | Backend Spring Boot sobre Java 21. |
+| Lógica de negocio | Backend Spring Boot sobre Java 26. |
 | Datos y persistencia | PostgreSQL alojado en Railway. |
 | Caché | Redis. |
 | Secretos | HashiCorp Vault. |
