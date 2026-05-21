@@ -18,9 +18,8 @@
 4. [Modelo de contexto](#4-modelo-de-contexto)
 5. [Arquetipo de solución/referencia](#5-arquetipo-de-soluciónreferencia)
 6. [Arquitectura de solución/referencia](#6-arquitectura-de-soluciónreferencia)
-7. [Línea base arquitectónica](#7-línea-base-arquitectónica)
-8. [Justificación alternativa de solución](#8-justificación-alternativa-de-solución)
-9. [Vistas de arquitectura del sistema](#9-vistas-de-arquitectura-del-sistema)
+7. [Justificación alternativa de solución](#7-justificación-alternativa-de-solución)
+8. [Vistas de arquitectura del sistema](#8-vistas-de-arquitectura-del-sistema)
 
 ---
 
@@ -304,97 +303,17 @@ La arquitectura de solución concreta los componentes del arquetipo en tecnolog�
 
 ---
 
-## 7. Línea base arquitectónica
-
-La línea base arquitectónica define los elementos mínimos que deben orientar la implementación del sistema. En Ordexxa se adopta una línea base alineada con arquitectura limpia, APIs REST, seguridad por roles, observabilidad, CI/CD y separación de responsabilidades.
-
-### 7.1 Línea base arquitectónica de componentes
-
-| Elemento de línea base | Aplicación en Ordexxa |
-| --- | --- |
-| Seguridad de secretos | Key Vault para credenciales, cadenas de conexión y llaves sensibles. |
-| CI/CD y DevOps | GitHub Actions para compilar, probar y facilitar entregas controladas. |
-| Análisis estático | Sonar para control de calidad del código y detección temprana de defectos. |
-| Identity Provider | Keycloak para autenticación, autorización y roles. |
-| API Gateway | Spring Cloud Gateway como entrada única a las APIs del backend. |
-| WAF | Cloudflare WAF como protección perimetral. |
-| Monitoreo e instrumentación | Prometheus, Grafana y Actuator para métricas y health checks. |
-| Notification Gateway | Resend para notificaciones de correo relacionadas con eventos operativos. |
-| Catálogos | Catálogo de mensajes, parámetros y notificaciones para textos y configuraciones controladas. |
-| Buenas prácticas | Clean Architecture, Clean Code, SOLID, separación de responsabilidades y bajo acoplamiento. |
-| APIs REST | Servicios REST documentados con Swagger/OpenAPI y consumidos a través del Gateway. |
-| Seguridad de APIs | HTTPS, autorización de consumo, validación de entrada y controles OWASP. |
-| Caché | Redis para datos consultados con alta frecuencia. |
-
-#### 7.1.1 Componente Backend
-
-| Elemento | Decisión para Ordexxa | Motivación |
-| --- | --- | --- |
-| Lenguaje | Java 26 | Alineación con la línea base trabajada en clase y con el ecosistema Spring. |
-| Framework principal | Spring Boot 4.0.6 | Permite construir APIs, gestionar dependencias y configurar el backend de forma productiva. |
-| Framework base | Spring Framework 7 | Provee inyección de dependencias, configuración y ciclo de vida de componentes. |
-| API REST | spring-boot-starter-webmvc | Expone endpoints HTTP para interacción con frontend y API Gateway. |
-| Soporte reactivo | spring-boot-starter-webflux | Permite adoptar flujos reactivos cuando el caso de uso lo justifique. |
-| Persistencia | spring-boot-starter-data-jpa | Implementa acceso a datos relacional mediante repositorios y entidades. |
-| Base de datos | PostgreSQL | Soporta transacciones, integridad referencial y consistencia para pedidos e inventario. |
-| Construcción | Maven | Gestiona dependencias, compilación y empaquetado del backend. |
-
-#### 7.1.2 Componente Frontend
-
-| Elemento | Decisión para Ordexxa | Motivación |
-| --- | --- | --- |
-| Framework de interfaz | React 18 | Construcción de interfaz web reactiva basada en componentes. |
-| Herramienta de construcción | Vite 5 | Desarrollo local rápido y build eficiente del frontend. |
-| Lenguaje | TypeScript 5 | Contratos de datos más claros y menor riesgo de errores en frontend. |
-| Gestión de rutas | React Router | Navegación entre módulos como pedidos, inventario, productos, proveedores y reportes. |
-| Cliente HTTP | Axios o Fetch centralizado | Consumo del API Gateway desde un punto controlado. |
-| Internacionalización / mensajes | i18n / catálogo de mensajes | Consistencia terminológica y preparación para textos centralizados. |
-
-### 7.2 Estilos y patrones arquitectónicos adoptados
-
-#### 7.2.1 Arquitectura limpia
-
-**Nombre:** Clean Architecture.  
-**Problema:** Evitar que reglas de negocio de pedidos, proveedores, inventario y reportes dependan directamente de frameworks, bases de datos o detalles externos.  
-**Solución/Motivación:** Separar dominio, casos de uso, puertos e infraestructura, de forma que el núcleo del negocio pueda evolucionar con menor acoplamiento.
-
-#### 7.2.2 Arquitectura por capas
-
-**Nombre:** Arquitectura por capas.  
-**Problema:** Separar responsabilidades entre presentación, aplicación, dominio, infraestructura y datos.  
-**Solución/Motivación:** Organizar backend y frontend en capas entendibles para facilitar mantenimiento, pruebas y evolución del código.
-
-#### 7.2.3 API Gateway
-
-**Nombre:** Gateway Pattern.  
-**Problema:** Evitar que el frontend consuma directamente el backend y distribuir controles de acceso en múltiples puntos.  
-**Solución/Motivación:** Centralizar la entrada a las APIs, el enrutamiento, la validación de seguridad y el control de tráfico.
-
-#### 7.2.4 Repositorio y adaptadores
-
-**Nombre:** Repository Pattern y Adapter Pattern.  
-**Problema:** Evitar que los casos de uso dependan directamente de JPA, PostgreSQL o servicios externos.  
-**Solución/Motivación:** Definir contratos de acceso desde la aplicación e implementar detalles técnicos en infraestructura.
-
-#### 7.2.5 Componentes reutilizables de frontend
-
-**Nombre:** Component-Based UI.  
-**Problema:** Evitar duplicar formularios, botones, tablas, validaciones y estructuras visuales en cada módulo.  
-**Solución/Motivación:** Construir componentes reutilizables en React para mantener consistencia, velocidad de desarrollo y facilidad de cambio.
-
----
-
-## 8. Justificación alternativa de solución
+## 7. Justificación alternativa de solución
 
 La alternativa de solución seleccionada para Ordexxa consiste en una aplicación web separada en frontend, API Gateway, backend, base de datos relacional y servicios de apoyo para seguridad, observabilidad, caché, notificaciones y gestión de secretos.
 
-### 8.1 Justificación
+### 7.1 Justificación
 
 Esta alternativa responde al problema operativo de Importados Vape porque centraliza información dispersa y permite gestionar pedidos, proveedores, inventario, productos y reportes desde una aplicación web. La separación entre frontend, backend y base de datos permite mantener responsabilidades claras, mientras que el API Gateway y el Identity Provider refuerzan la seguridad de acceso.
 
 La solución también es coherente con el alcance académico porque aprovecha tecnologías ampliamente documentadas, gratuitas o de bajo costo, sin exigir infraestructura empresarial compleja.
 
-### 8.2 Ventajas
+### 7.2 Ventajas
 
 | Ventaja | Explicación |
 | --- | --- |
@@ -405,7 +324,7 @@ La solución también es coherente con el alcance académico porque aprovecha te
 | Viabilidad académica | La arquitectura demuestra buenas prácticas sin exigir infraestructura empresarial compleja. |
 | Experiencia de usuario | React y Vite permiten construir una interfaz web ágil, clara y reactiva. |
 
-### 8.3 Desventajas
+### 7.3 Desventajas
 
 | Desventaja | Mitigación |
 | --- | --- |
@@ -417,15 +336,15 @@ La solución también es coherente con el alcance académico porque aprovecha te
 
 ---
 
-## 9. Vistas de arquitectura del sistema
+## 8. Vistas de arquitectura del sistema
 
 Las vistas de arquitectura permiten organizar la documentación del sistema desde diferentes perspectivas. En Ordexxa se conservan las vistas que corresponden al alcance trabajado para esta entrega: requisitos del sistema, trade-off de atributos por actores, vista lógica, vista de desarrollo e implementación, y vista de procesos.
 
-### 9.1 Vista funcional / requisitos de software
+### 8.1 Vista funcional / requisitos de software
 
 La especificación de requisitos organiza las necesidades del producto en requisitos de usuario, requisitos funcionales, requisitos no funcionales, requisitos de información y reglas de negocio.
 
-#### 9.1.1 Requisitos de usuario
+#### 8.1.1 Requisitos de usuario
 
 | Código | Requisito de usuario |
 | --- | --- |
@@ -435,11 +354,11 @@ La especificación de requisitos organiza las necesidades del producto en requis
 | RU-004 | El contador necesita consultar reportes y trazabilidad sin modificar operaciones sensibles. |
 | RU-005 | El negocio necesita mantener evidencia de pagos externos, cambios de estado y operaciones críticas. |
 
-#### 9.1.2 Requisitos del sistema
+#### 8.1.2 Requisitos del sistema
 
 Los requisitos del sistema describen las capacidades que debe ofrecer Ordexxa para satisfacer las necesidades operativas y de calidad del negocio.
 
-##### 9.1.2.1 Requisitos funcionales
+##### 8.1.2.1 Requisitos funcionales
 
 | Código | Requisito funcional |
 | --- | --- |
@@ -543,7 +462,7 @@ Los requisitos del sistema describen las capacidades que debe ofrecer Ordexxa pa
 | RF-098 | El sistema debe permitir consultar la bitácora con filtros por fecha, usuario, entidad y acción. |
 | RF-099 | El sistema debe permitir al administrador registrar proveedores, ingresando información como nombre, tipo y número de documento, datos de contacto, ubicación y productos asociados, validando los campos obligatorios y generando un identificador único para cada proveedor. |
 
-##### 9.1.2.2 Requisitos no funcionales
+##### 8.1.2.2 Requisitos no funcionales
 
 | Atributo | Enfoque dentro de Ordexxa |
 | --- | --- |
@@ -555,7 +474,7 @@ Los requisitos del sistema describen las capacidades que debe ofrecer Ordexxa pa
 | Mantenibilidad | Arquitectura limpia, configuración por entorno, pruebas y bajo acoplamiento. |
 | Escalabilidad | Crecimiento moderado de catálogo, histórico, usuarios y reportes sin rediseño inmediato. |
 
-##### 9.1.2.3 Requisitos de información
+##### 8.1.2.3 Requisitos de información
 
 | Entidad de información | Datos principales |
 | --- | --- |
@@ -567,7 +486,7 @@ Los requisitos del sistema describen las capacidades que debe ofrecer Ordexxa pa
 | Reportes | Ingresos por período, productos más vendidos, clientes frecuentes, stock bajo y pedidos próximos a vencer. |
 | Auditoría | Usuario, fecha, hora, entidad, acción, valor anterior y valor nuevo cuando aplique. |
 
-##### 9.1.2.4 Reglas de negocio
+##### 8.1.2.4 Reglas de negocio
 
 | Regla | Descripción |
 | --- | --- |
@@ -578,7 +497,7 @@ Los requisitos del sistema describen las capacidades que debe ofrecer Ordexxa pa
 | Reserva con vencimiento | La reserva se libera cuando el cliente no paga dentro del plazo definido. |
 | Auditoría obligatoria | Los cambios críticos sobre pedidos, inventario, productos, clientes y proveedores deben quedar registrados. |
 
-#### 9.1.3 Trade-off de atributos por actores
+#### 8.1.3 Trade-off de atributos por actores
 
 El trade-off de atributos permite observar cómo los diferentes actores priorizan las cualidades esperadas del sistema. Esta información orienta decisiones de diseño sobre usabilidad, confiabilidad, disponibilidad, rendimiento, seguridad, mantenibilidad y escalabilidad.
 
@@ -595,11 +514,11 @@ El trade-off de atributos permite observar cómo los diferentes actores prioriza
 | Escalabilidad | 7 | 7 | 7 | 7 | 7 | 7 | 42 | 25.00% |
 
 
-### 9.2 Vista lógica
+### 8.2 Vista lógica
 
 La vista lógica describe la organización interna del sistema desde sus responsabilidades principales. Para Ordexxa, esta vista se expresa mediante modelos por capas para backend y frontend.
 
-#### 9.2.1 Modelo por capas del backend
+#### 8.2.1 Modelo por capas del backend
 
 ![Modelo por capas del backend](./docs/assets/ModeloPorCapasBackend.png)
 
@@ -611,7 +530,7 @@ La vista lógica describe la organización interna del sistema desde sus respons
 | Infraestructura | Persistencia JPA, repositorios, adaptadores, seguridad, caché y servicios externos. |
 | Transversal | Excepciones, validaciones comunes, sanitización, mensajes, auditoría y utilidades. |
 
-#### 9.2.2 Modelo por capas del frontend
+#### 8.2.2 Modelo por capas del frontend
 
 ![Modelo por capas del frontend](./docs/assets/ModeloPorCapasFrontend.png)
 
@@ -624,45 +543,45 @@ La vista lógica describe la organización interna del sistema desde sus respons
 | Tipos y contratos | Interfaces TypeScript compartidas entre formularios, servicios y respuestas. |
 | Transversal | Componentes reutilizables, utilidades, configuración e internacionalización. |
 
-### 9.3 Vista de desarrollo / implementación
+### 8.3 Vista de desarrollo / implementación
 
 Esta vista muestra cómo se implementan y organizan los componentes y paquetes del sistema, diferenciando backend y frontend.
 
-#### 9.3.1 Diagrama de componentes del backend
+#### 8.3.1 Diagrama de componentes del backend
 
 ![Diagrama de componentes del backend](./docs/assets/DiagramaDeComponentesDelBackend.png)
 
 El backend se representa como un artefacto `jar` construido sobre Java 26 y Spring Boot 4.0.6, con dependencias principales de Spring Framework 7, Web MVC, WebFlux, Data JPA y PostgreSQL.
 
-#### 9.3.2 Diagrama de componentes del frontend
+#### 8.3.2 Diagrama de componentes del frontend
 
 ![Diagrama de componentes del frontend](./docs/assets/DiagramaDeComponentesDelFrontend.png)
 
 El frontend se representa como una aplicación React + Vite + TypeScript, estructurada alrededor de componentes de interfaz, rutas, servicios HTTP, autenticación y comunicación con el API Gateway.
 
-#### 9.3.3 Diagrama de paquetes del backend
+#### 8.3.3 Diagrama de paquetes del backend
 
 ![Diagrama de paquetes del backend](./docs/assets/DiagramaDePaquetesDelBackend.png)
 
 La organización del backend toma como referencia una estructura por `features`, con paquetes de aplicación, dominio, infraestructura y elementos transversales. La transacción base de implementación para Ordexxa es registrar proveedor.
 
-#### 9.3.4 Diagrama de paquetes del frontend
+#### 8.3.4 Diagrama de paquetes del frontend
 
 ![Diagrama de paquetes del frontend](./docs/assets/DiagramaDePaquetesDelFrontend.png)
 
 La organización del frontend agrupa la aplicación en `src`, `app`, `routes`, `layouts`, `features`, `shared`, `services`, `types`, `config`, `i18n` y `assets`, priorizando separación por funcionalidad y componentes reutilizables.
 
-### 9.4 Vista de procesos
+### 8.4 Vista de procesos
 
 La vista de procesos describe la interacción temporal entre componentes durante la ejecución de una operación. En Ordexxa se documentan secuencias para backend y frontend alrededor de la transacción registrar proveedor.
 
-#### 9.4.1 Diagrama de secuencia del backend
+#### 8.4.1 Diagrama de secuencia del backend
 
 ![Diagrama de secuencia del backend](./docs/assets/DiagramaDeSecuenciaBackend.png)
 
 La secuencia del backend describe el flujo desde el controlador REST hasta el caso de uso, dominio, persistencia, auditoría y respuesta al API Gateway.
 
-#### 9.4.2 Diagrama de secuencia del frontend
+#### 8.4.2 Diagrama de secuencia del frontend
 
 ![Diagrama de secuencia del frontend](./docs/assets/DiagramaDeSecuenciaFrontend.png)
 
