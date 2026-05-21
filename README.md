@@ -10,14 +10,6 @@
 
 ---
 
-## Control de cambios y revisiones
-
-| Versión | Fecha | Tipo | Descripción | Autor |
-|---|---|---|---|---|
-| 1.0 | 20/05/2026 | Creación | Documento de Arquitectura de Software de Ordexxa en formato README. | Simón Ochoa Ríos |
-
----
-
 ## Contenido
 
 1. [Propósito del proyecto](#1-propósito-del-proyecto)
@@ -227,24 +219,32 @@ Las tácticas y estrategias arquitectónicas son decisiones concretas que permit
 
 ## 4. Modelo de contexto
 
-El modelo de contexto describe el sistema en relación con los actores, sistemas externos y componentes de apoyo con los que interactúa. En Ordexxa el centro de la solución es una aplicación web que permite a los usuarios internos operar pedidos, inventario, productos, proveedores y reportes.
+El modelo de contexto de Ordexxa se apoya en el mapa de impacto del proyecto. Este modelo permite relacionar el objetivo del producto con los actores que se benefician directamente de la solución, los impactos esperados en la operación del negocio y los entregables funcionales que permiten materializar dichos impactos.
 
-| Elemento de contexto | Tipo | Relación con Ordexxa |
-| --- | --- | --- |
-| Administrador | Actor principal | Gestiona usuarios, proveedores, productos, reglas de negocio, reportes y autorizaciones sensibles. |
-| Asesor comercial | Actor principal | Registra pedidos, consulta productos, registra comprobantes externos y realiza seguimiento comercial. |
-| Bodeguero | Actor principal | Apoya el control de inventario, existencias, entregas y movimientos operativos. |
-| Contador | Actor de consulta | Consulta reportes, trazabilidad y datos de soporte para revisión financiera interna. |
-| Cliente | Actor indirecto | Realiza negociación externa y se beneficia de mayor orden en seguimiento de pedidos. |
-| Proveedor | Actor indirecto | Se registra como fuente de abastecimiento relacionada con productos e inventario. |
-| Frontend Web Ordexxa | Sistema desarrollado | Interfaz web usada por los usuarios internos. |
-| API Gateway | Componente de acceso | Centraliza el consumo de APIs y enruta hacia el backend. |
-| Backend Ordexxa | Sistema desarrollado | Contiene la lógica de negocio, reglas, APIs, validaciones y trazabilidad. |
-| Base de datos SQL | Componente de datos | Almacena clientes, proveedores, productos, pedidos, inventario, comprobantes, usuarios y auditoría. |
-| Identity Provider | Servicio adoptado | Gestiona autenticación y autorización basada en roles. |
-| Notification Gateway | Servicio adoptado | Permite enviar notificaciones operativas por correo. |
+### 4.1 Visión del producto
+
+| Elemento | Descripción |
+| --- | --- |
+| Cliente / público objetivo | Importados Vape y sus usuarios internos, especialmente el dueño o administrador del negocio y los empleados encargados de registrar pedidos, ventas, productos, inventario y proveedores. De forma indirecta, también impacta a los clientes mayoristas al mejorar la organización y el seguimiento de sus pedidos. |
+| Necesidad u oportunidad | La empresa necesita dejar de depender de procesos manuales y dispersos para gestionar pedidos, ventas, inventario, productos y proveedores, ya que esto genera desorganización, demoras, reprocesos y riesgo de errores. |
+| Producto | Ordexxa. |
+| Tipo de producto | Aplicación web. |
+| Beneficio principal | Organizar y controlar de forma más eficiente la operación comercial del negocio, facilitando el registro y seguimiento de pedidos, el control de inventario y la consulta de información clave para la toma de decisiones. |
+| Situación actual / alternativas existentes | Herramientas como Alegra, Siigo y Odoo existen en el mercado, pero presentan mayor complejidad frente al alcance específico de Importados Vape. |
+| Diferenciación | Ordexxa se enfoca en el proceso real de Importados Vape, priorizando gestión de pedidos, ventas, inventario, productos, proveedores y reportes básicos, sin asumir la complejidad de plataformas empresariales más grandes. |
+
+### 4.2 Mapa de impacto
+
+| Objetivo | Actor | Impacto esperado | Entregables relacionados |
+| --- | --- | --- | --- |
+| Centralizar la operación comercial de Importados Vape para reducir errores, reprocesos y dispersión de información. | Administrador / dueño del negocio | Obtener visibilidad clara y oportuna del estado del negocio. | Panel principal con indicadores básicos de ventas, pedidos e inventario; módulo de reportes de ventas por período; consulta consolidada del estado de pedidos registrados. |
+| Centralizar información confiable para apoyar decisiones operativas y comerciales. | Administrador / dueño del negocio | Mejorar la toma de decisiones sobre productos, stock y comportamiento comercial. | Reporte de productos con mayor rotación; reporte de productos con stock bajo o agotado. |
+| Formalizar el registro de pedidos y ventas derivados de la negociación externa. | Empleado / asesor de ventas | Registrar pedidos y ventas de forma más rápida, ordenada y con menos errores. | Módulo de registro de pedidos; módulo de registro de ventas asociadas a pedidos; consulta del historial de pedidos y ventas por cliente; validaciones en formularios. |
+| Mejorar el control operativo del inventario. | Responsable de inventario / bodeguero | Mantener un control más preciso de la disponibilidad de productos. | Módulo de gestión de productos y existencias; actualización del inventario al registrar ventas o pedidos confirmados; alertas de stock bajo para productos críticos. |
+| Organizar la información relacionada con abastecimiento y catálogo. | Responsable de inventario / bodeguero | Mejorar la organización de proveedores, productos y catálogo comercial. | Módulo de gestión de proveedores; módulo de administración del catálogo de productos. |
 
 ---
+
 
 ## 5. Arquetipo de solución/referencia
 
@@ -419,144 +419,13 @@ La solución también es coherente con el alcance académico porque aprovecha te
 
 ## 9. Vistas de arquitectura del sistema
 
-Las vistas de arquitectura muestran el sistema desde distintas perspectivas para entender su propósito funcional, su organización lógica, su implementación, sus procesos de interacción y su despliegue.
+Las vistas de arquitectura permiten organizar la documentación del sistema desde diferentes perspectivas. En Ordexxa se conservan las vistas que corresponden al alcance trabajado para esta entrega: requisitos del sistema, trade-off de atributos por actores, vista lógica, vista de desarrollo e implementación, y vista de procesos.
 
-### 9.1 Vista Funcional / Vista de Escenarios / Vista de Casos de Uso
-
-Esta vista explica qué necesita resolver Ordexxa desde el punto de vista del negocio y de los usuarios. La operación principal gira alrededor de registrar proveedores, gestionar productos, controlar inventario, crear pedidos, registrar comprobantes externos, procesar pedidos y consultar reportes.
-
-#### 9.1.1 Modelo de procesos del negocio
-
-| Proceso | Descripción |
-| --- | --- |
-| Gestión de proveedores | Registrar, consultar, actualizar e inactivar proveedores asociados al abastecimiento. |
-| Gestión de catálogo | Administrar productos, categorías, marcas, precios, IVA y estado. |
-| Gestión de inventario | Controlar stock disponible, stock reservado, recepciones, ajustes, conteos y alertas. |
-| Gestión de pedidos | Crear pedidos, reservar stock, validar precios, registrar comprobantes, procesar, entregar y cancelar. |
-| Gestión de reportes | Consultar ingresos, pedidos procesados, productos destacados, clientes frecuentes y stock bajo. |
-| Seguridad y auditoría | Autenticar usuarios, restringir acciones por rol y conservar evidencia de cambios críticos. |
-
-#### 9.1.2 Modelado de dominio
-
-El modelado de dominio permite reconocer los conceptos centrales del negocio y su responsabilidad dentro de la solución.
-
-| Objeto de dominio | Responsabilidad principal |
-| --- | --- |
-| Proveedor | Fuente de abastecimiento con identificación, contacto, ubicación y productos asociados. |
-| Cliente | Tercero comercial relacionado con pedidos, direcciones de entrega e historial. |
-| Producto | Artículo comercializado con categoría, marca, costo, precio, precio mínimo, IVA y estado. |
-| Inventario | Control de cantidades disponibles, reservadas, movimientos, ajustes y alertas. |
-| Pedido | Formalización de la negociación, líneas, estados, totales, comprobantes y entrega. |
-| Comprobante externo | Evidencia de pago realizado fuera del sistema. |
-| Usuario interno | Persona con acceso al sistema y permisos según rol. |
-| Auditoría | Registro de acciones críticas, cambios de estado y movimientos relevantes. |
-
-#### 9.1.3 Modelo de contextos
-
-El modelo de contextos acotados separa el dominio en áreas de responsabilidad para evitar mezclar reglas de negocio diferentes dentro de un mismo módulo.
-
-##### 9.1.3.1 Diagrama
-
-| Contexto | Intención | Relación principal |
-| --- | --- | --- |
-| Terceros | Gestiona clientes, proveedores y usuarios internos. | Alimenta pedidos, compras, seguridad y reportes. |
-| Catálogo | Administra productos, categorías, marcas y precios mínimos. | Es consultado por pedidos, inventario y reportes. |
-| Inventario | Controla disponibilidad, reservas, ajustes, recepciones y alertas. | Se actualiza al crear, procesar, cancelar o ajustar pedidos. |
-| Pedidos | Orquesta creación, validación, comprobantes, procesamiento, entrega y cancelación. | Consume catálogo, inventario, terceros, seguridad y auditoría. |
-| Reportes | Consulta información consolidada para análisis operativo. | Lee datos de pedidos, inventario, terceros y productos. |
-| Seguridad | Autentica, autoriza y audita acciones sensibles. | Opera de forma transversal sobre los demás contextos. |
-
-##### 9.1.3.2 Documentación contextos
-
-Cada contexto agrupa reglas y datos relacionados: terceros concentra clientes, proveedores y usuarios; catálogo administra productos y precios; inventario protege disponibilidad y reservas; pedidos orquesta la operación comercial; reportes consolida información; seguridad controla accesos y auditoría transversal.
-
-#### 9.1.4 Modelo de mapeo de contextos
-
-El mapeo de contextos muestra cómo se comunican los contextos y qué dependencia existe entre ellos.
-
-##### 9.1.4.1 Diagrama
-
-| Relación | Tipo de relación | Justificación |
-| --- | --- | --- |
-| Pedidos → Terceros | Customer/Supplier | Pedidos requiere clientes y usuarios responsables para crear y consultar operaciones. |
-| Pedidos → Catálogo | Customer/Supplier | Pedidos consulta productos activos, precios, IVA y precio mínimo. |
-| Pedidos ↔ Inventario | Conformist / Shared Kernel operacional | Pedidos reserva, libera y descuenta stock; inventario conserva disponibilidad confiable. |
-| Pedidos → Seguridad | Customer/Supplier | Pedidos usa roles para autorizar acciones sensibles como precios por debajo del mínimo. |
-| Reportes → Pedidos/Inventario | Customer/Supplier | Reportes lee información consolidada sin modificar operaciones transaccionales. |
-| Auditoría transversal | Shared Kernel técnico | Las operaciones críticas registran usuario, fecha, entidad, acción y cambio realizado. |
-
-##### 9.1.4.2 Documentación mapeo de contextos
-
-Pedidos se ubica como el contexto que más integra información: consume terceros para asociar clientes y usuarios, catálogo para validar productos y precios, inventario para reservar y descontar stock, seguridad para autorizar acciones y auditoría para dejar trazabilidad. Reportes se mantiene como un consumidor de información consolidada.
-
-#### 9.1.5 Modelos de dominio
-
-Los modelos de dominio describen los conceptos que concentran las reglas principales del negocio.
-
-##### 9.1.5.1 Contexto de terceros
-
-| Concepto | Responsabilidad |
-| --- | --- |
-| Cliente | Representa el comprador asociado a pedidos y direcciones de entrega. |
-| Proveedor | Representa una fuente de abastecimiento con datos de identificación, contacto y productos asociados. |
-| Usuario interno | Representa personas autorizadas para operar el sistema según su rol. |
-
-##### 9.1.5.2 Contexto de catálogo e inventario
-
-| Concepto | Responsabilidad |
-| --- | --- |
-| Producto | Contiene nombre, SKU, categoría, marca, precios, IVA y estado. |
-| Inventario | Controla stock disponible, reservado y total. |
-| Movimiento de inventario | Registra entradas, salidas, ajustes, recepciones y operaciones relacionadas. |
-| Alerta de stock bajo | Identifica productos por debajo del umbral configurado. |
-
-##### 9.1.5.3 Contexto de pedidos
-
-| Concepto | Responsabilidad |
-| --- | --- |
-| Pedido | Formaliza la negociación y controla estados del flujo comercial. |
-| Línea de pedido | Registra producto, cantidad, precio negociado, descuento e impuestos. |
-| Comprobante externo | Guarda evidencia de pago realizado fuera del sistema. |
-| Entrega | Registra datos de entrega, transportadora, guía y cantidades entregadas. |
-
-#### 9.1.6 Flujo de eventos / Event Storming
-
-El flujo de eventos resume los eventos de negocio relevantes alrededor del pedido, la reserva de stock, el pago externo y la trazabilidad.
-
-##### 9.1.6.1 Diagrama
-
-| Orden | Evento | Resultado |
-| --- | --- | --- |
-| 1 | El asesor crea pedido | Se registra cliente, líneas, cantidades, precios y fecha límite de pago. |
-| 2 | El sistema valida reglas | Se valida stock disponible, datos obligatorios, precio mínimo y permisos. |
-| 3 | El sistema reserva stock | El pedido queda en espera de pago y el inventario refleja stock reservado. |
-| 4 | El usuario registra comprobante externo | Se guarda referencia, banco, fecha, valor y soporte opcional. |
-| 5 | El sistema procesa el pedido | Si el pago cubre el total, cambia a procesado y descuenta el stock reservado. |
-| 6 | El sistema registra auditoría | Quedan trazados cambios de estado, movimientos y usuario responsable. |
-| 7 | El sistema permite consulta/reportes | La información alimenta detalle de pedido, historial y reportes básicos. |
-
-##### 9.1.6.2 Especificación
-
-El flujo inicia cuando un asesor registra un pedido y termina cuando el sistema conserva información útil para consulta o reportes. Las validaciones de stock, precio mínimo, pago suficiente y auditoría actúan como controles para proteger la consistencia del negocio.
-
-#### 9.1.7 Glosario de términos del negocio
-
-| Término | Definición |
-| --- | --- |
-| Comprobante externo | Evidencia del pago realizado fuera del sistema, como transferencia o consignación. |
-| Pedido en espera de pago | Pedido creado con stock reservado mientras el cliente realiza el prepago. |
-| Pedido procesado | Pedido con pago externo validado y stock reservado descontado del inventario. |
-| Precio mínimo | Valor mínimo de venta permitido para proteger el margen comercial. |
-| Reserva de stock | Cantidad apartada temporalmente para un pedido mientras se confirma el pago. |
-| Stock disponible | Cantidad que puede comprometerse en nuevos pedidos. |
-| Stock reservado | Cantidad comprometida temporalmente por pedidos en espera de pago. |
-| Tercero | Cliente, proveedor o usuario interno registrado en el sistema. |
-
-#### 9.1.8 Especificación de requisitos de software
+### 9.1 Vista funcional / requisitos de software
 
 La especificación de requisitos organiza las necesidades del producto en requisitos de usuario, requisitos funcionales, requisitos no funcionales, requisitos de información y reglas de negocio.
 
-##### 9.1.8.1 Requisitos de usuario
+#### 9.1.1 Requisitos de usuario
 
 | Código | Requisito de usuario |
 | --- | --- |
@@ -566,11 +435,11 @@ La especificación de requisitos organiza las necesidades del producto en requis
 | RU-004 | El contador necesita consultar reportes y trazabilidad sin modificar operaciones sensibles. |
 | RU-005 | El negocio necesita mantener evidencia de pagos externos, cambios de estado y operaciones críticas. |
 
-##### 9.1.8.2 Requisitos del sistema
+#### 9.1.2 Requisitos del sistema
 
 Los requisitos del sistema describen las capacidades que debe ofrecer Ordexxa para satisfacer las necesidades operativas y de calidad del negocio.
 
-###### 9.1.8.2.1 Requisitos funcionales
+##### 9.1.2.1 Requisitos funcionales
 
 | Código | Requisito funcional |
 | --- | --- |
@@ -674,7 +543,7 @@ Los requisitos del sistema describen las capacidades que debe ofrecer Ordexxa pa
 | RF-098 | El sistema debe permitir consultar la bitácora con filtros por fecha, usuario, entidad y acción. |
 | RF-099 | El sistema debe permitir al administrador registrar proveedores, ingresando información como nombre, tipo y número de documento, datos de contacto, ubicación y productos asociados, validando los campos obligatorios y generando un identificador único para cada proveedor. |
 
-###### 9.1.8.2.2 Requisitos no funcionales
+##### 9.1.2.2 Requisitos no funcionales
 
 | Atributo | Enfoque dentro de Ordexxa |
 | --- | --- |
@@ -686,7 +555,7 @@ Los requisitos del sistema describen las capacidades que debe ofrecer Ordexxa pa
 | Mantenibilidad | Arquitectura limpia, configuración por entorno, pruebas y bajo acoplamiento. |
 | Escalabilidad | Crecimiento moderado de catálogo, histórico, usuarios y reportes sin rediseño inmediato. |
 
-###### 9.1.8.2.3 Requisitos de información
+##### 9.1.2.3 Requisitos de información
 
 | Entidad de información | Datos principales |
 | --- | --- |
@@ -698,7 +567,7 @@ Los requisitos del sistema describen las capacidades que debe ofrecer Ordexxa pa
 | Reportes | Ingresos por período, productos más vendidos, clientes frecuentes, stock bajo y pedidos próximos a vencer. |
 | Auditoría | Usuario, fecha, hora, entidad, acción, valor anterior y valor nuevo cuando aplique. |
 
-###### 9.1.8.2.4 Reglas de negocio
+##### 9.1.2.4 Reglas de negocio
 
 | Regla | Descripción |
 | --- | --- |
@@ -709,191 +578,24 @@ Los requisitos del sistema describen las capacidades que debe ofrecer Ordexxa pa
 | Reserva con vencimiento | La reserva se libera cuando el cliente no paga dentro del plazo definido. |
 | Auditoría obligatoria | Los cambios críticos sobre pedidos, inventario, productos, clientes y proveedores deben quedar registrados. |
 
-#### 9.1.9 Casos de uso
+#### 9.1.3 Trade-off de atributos por actores
 
-Los casos de uso describen cómo los actores interactúan con Ordexxa para cumplir objetivos concretos del negocio.
+El trade-off de atributos permite observar cómo los diferentes actores priorizan las cualidades esperadas del sistema. Esta información orienta decisiones de diseño sobre usabilidad, confiabilidad, disponibilidad, rendimiento, seguridad, mantenibilidad y escalabilidad.
 
-##### 9.1.9.1 Modelo de contexto
+![Mapa de empatía](./docs/assets/MapaDeEmpatia.png)
 
-| Actor | Objetivo principal |
-| --- | --- |
-| Administrador | Gestionar usuarios, productos, proveedores, autorizaciones y reportes. |
-| Asesor comercial | Registrar pedidos, comprobantes y seguimiento comercial. |
-| Bodeguero | Controlar stock, alertas, entregas y movimientos de inventario. |
-| Contador | Consultar reportes y trazabilidad. |
+| Atributo | Administrador | Asesor comercial | Bodeguero | Cliente | Contador | Proveedor | Total | Ponderación |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Experiencia de usuario / usabilidad | 1 | 1 | 2 | 1 | 3 | 2 | 10 | 5.95% |
+| Confiabilidad | 3 | 4 | 1 | 3 | 1 | 1 | 13 | 7.74% |
+| Disponibilidad | 4 | 3 | 4 | 2 | 4 | 3 | 20 | 11.90% |
+| Seguridad | 2 | 5 | 5 | 5 | 2 | 4 | 23 | 13.69% |
+| Rendimiento | 5 | 2 | 3 | 4 | 5 | 5 | 24 | 14.29% |
+| Capacidad para ser mantenido | 6 | 6 | 6 | 6 | 6 | 6 | 36 | 21.43% |
+| Escalabilidad | 7 | 7 | 7 | 7 | 7 | 7 | 42 | 25.00% |
 
-##### 9.1.9.2 Diagramas de casos de uso
 
-| Caso de uso | Referencia | Actor principal | Objetivo |
-| --- | --- | --- | --- |
-| CU-PROV-RegistrarProveedor | RF-099 | Administrador | Registrar proveedor con datos obligatorios, ubicación y productos asociados. |
-| CU-PED-CrearPedido | RF-055 a RF-060 | Asesor comercial | Crear pedido en espera de pago, validar stock y reservar cantidades. |
-| CU-PED-ProcesarPedido | RF-069 a RF-073 | Asesor comercial / Administrador | Registrar comprobante externo, validar pago y descontar stock reservado. |
-| CU-INV-AlertarStockBajo | RF-040, RF-053, RF-054 | Bodeguero / Administrador | Identificar productos por debajo del umbral y mostrar alertas visibles. |
-| CU-SEG-AutenticarAutorizar | RF-001 a RF-010 | Usuario interno | Autenticar usuario, cerrar sesión y restringir acciones según rol. |
-| CU-RPT-GenerarReportes | RF-088 a RF-094 | Administrador / Contador | Generar reportes y exportaciones operativas. |
-
-#### 9.1.10 Incepción Ágil
-
-La Incepción Ágil permite alinear propósito, alcance, comunidad, riesgos, tamaño, trade-off y costos del producto antes de profundizar en diseño e implementación.
-
-#### 9.1.11 Por qué estamos aquí
-
-El proyecto existe para construir una solución web que reduzca errores manuales y mejore la gestión de pedidos, inventario, productos, proveedores, usuarios y reportes de Importados Vape. Ordexxa busca centralizar información operativa que actualmente se encuentra dispersa y facilitar trazabilidad para la toma de decisiones.
-
-#### 9.1.12 Visión / Elevator Pitch
-
-##### 9.1.12.1 Visión
-
-Para Importados Vape y sus usuarios internos, Ordexxa es una aplicación web que permite organizar y controlar de forma más eficiente la operación comercial del negocio, facilitando el registro y seguimiento de pedidos, el control de inventario y la consulta de información clave para la toma de decisiones. A diferencia de sistemas empresariales complejos, Ordexxa prioriza una solución simple, clara y ajustada al contexto operativo de la empresa.
-
-##### 9.1.12.2 Project Canvas
-
-| Elemento | Definición |
-| --- | --- |
-| Problema | Procesos manuales y dispersos para pedidos, ventas, inventario, productos y proveedores. |
-| Usuarios principales | Administrador, asesores comerciales, bodeguero y contador. |
-| Solución | Aplicación web para centralizar registro, consulta, validación y trazabilidad operativa. |
-| Diferenciador | Solución ajustada al proceso real de Importados Vape, sin complejidad de ERP empresarial. |
-| Valor principal | Reducir errores, ahorrar tiempo administrativo y mejorar control operativo. |
-
-##### 9.1.12.3 Mapa de impacto
-
-| Actor | Impacto esperado | Entregable asociado |
-| --- | --- | --- |
-| Administrador / dueño | Obtener visibilidad clara y oportuna del estado del negocio. | Panel principal, reportes y consulta consolidada de pedidos. |
-| Asesor comercial | Registrar pedidos y ventas de forma más rápida, ordenada y con menos errores. | Módulo de pedidos, validaciones y consulta de historial. |
-| Responsable de inventario / bodeguero | Mantener un control más preciso de la disponibilidad de productos. | Módulo de inventario, productos y alertas de stock. |
-| Contador | Consultar información operativa para revisión interna. | Reportes por período y exportaciones. |
-| Proveedor | Mantener información de abastecimiento organizada. | Módulo de proveedores y asociación con productos. |
-
-#### 9.1.13 Caja de producto
-
-| Elemento | Contenido |
-| --- | --- |
-| Nombre del producto | Ordexxa |
-| Tipo de producto | Aplicación web de gestión de ventas, pedidos, proveedores e inventario. |
-| Beneficio central | Centralizar información operativa, reducir errores y mejorar trazabilidad del negocio. |
-| Características principales | Gestión de pedidos, productos, inventario, proveedores, usuarios, comprobantes externos, reportes y auditoría. |
-| Diferenciador | Enfoque específico en el proceso real de Importados Vape y en una primera versión viable para microempresa. |
-
-#### 9.1.14 Lo que sí, lo que no
-
-| Incluido en el alcance | Fuera del alcance |
-| --- | --- |
-| Gestión de clientes, proveedores y usuarios internos. | Pasarela de pagos o procesamiento financiero directo. |
-| Gestión de productos, categorías, marcas e inventario. | Integración con WhatsApp o transportadoras. |
-| Creación de pedidos, reserva de stock y comprobantes externos. | Facturación electrónica y contabilidad completa. |
-| Reportes básicos y exportación de información. | Analítica avanzada o predicción de tendencias. |
-| Seguridad por roles, auditoría y trazabilidad. | Automatización avanzada de marketing. |
-
-##### 9.1.14.1 Mapa de historias de usuario
-
-| Sprint | Actividad | Enfoque |
-| --- | --- | --- |
-| Sprint 1 | Configuración básica del sistema | Autenticación, terceros y validaciones base |
-| Sprint 2 | Gestión de inventario y pedidos | Catálogo, stock, reservas y flujo de pedidos |
-| Sprint 3 | Automatización y optimización | Alertas, notificaciones internas y reglas automáticas |
-| Sprint 4 | Reportes y análisis de datos | Reportes básicos por período, productos y clientes |
-| Sprint 5 | Expansión y mejoras futuras | Mejoras controladas sobre funcionalidades priorizadas |
-
-##### 9.1.14.2 Product Backlog Item
-
-| PBI | Descripción |
-| --- | --- |
-| PBI-01 | Implementar autenticación segura y gestión de roles de usuario. |
-| PBI-02 | Diseñar el módulo de registro y gestión de clientes y proveedores. |
-| PBI-03 | Implementar control de inventario con alertas de stock bajo. |
-| PBI-04 | Desarrollar el módulo de pedidos y generación de reportes de ventas. |
-| PBI-05 | Permitir la aplicación controlada de descuentos y políticas comerciales. |
-| PBI-06 | Crear un panel administrativo para visualizar y gestionar ventas y pedidos. |
-| PBI-07 | Diseñar un sistema de notificación para eventos operativos. |
-| PBI-08 | Implementar validaciones para evitar errores en la gestión de datos. |
-| PBI-09 | Permitir integraciones controladas mediante APIs y adjuntos definidos. |
-| PBI-10 | Implementar reportes y análisis de tendencias de ventas básicas. |
-| PBI-11 | Desarrollar funcionalidades de fidelización acotadas al alcance. |
-| PBI-12 | Optimizar rendimiento y estructura para crecimiento moderado. |
-
-#### 9.1.15 La comunidad
-
-| Grupo | Integrantes / relación |
-| --- | --- |
-| Núcleo de impacto directo | Dueño del negocio, administradores y empleados. |
-| Usuarios frecuentes | Asesores comerciales, bodegueros, contador y proveedores registrados. |
-| Impacto indirecto | Clientes mayoristas que se benefician de mejor seguimiento de pedidos. |
-| Equipo de desarrollo | Simón Ochoa Ríos y José Alejandro Valencia Henao. |
-| Interesados académicos | Profesor y evaluadores de Ingeniería de Software II. |
-
-#### 9.1.16 La solución
-
-Ordexxa se plantea como una aplicación web con separación entre frontend, API Gateway, backend y base de datos. El frontend ofrece la experiencia de usuario para la operación diaria; el API Gateway controla el acceso a las APIs; el backend concentra reglas de negocio, validaciones, seguridad, persistencia y auditoría; la base de datos relacional conserva la información transaccional del negocio.
-
-#### 9.1.17 Los riesgos / Los miedos
-
-| Código | Riesgo | Probabilidad | Impacto | Acción preventiva |
-| --- | --- | --- | --- | --- |
-| R001 | Experiencia técnica limitada | 70% | Alto | Estudiar tecnologías clave con antelación y desarrollar prototipos en fases tempranas. |
-| R002 | Escalabilidad del sistema | 50% | Medio | Diseñar una arquitectura modular y preparada para expansión desde la primera versión. |
-| R003 | Seguridad de los datos | 40% | Alto | Implementar cifrado, roles de usuario y control de accesos desde el diseño inicial. |
-| R004 | Integración con otros sistemas | 30% | Medio | Planificar la arquitectura con API y documentar posibles integraciones a futuro. |
-| R005 | Levantamiento incompleto de requisitos | 60% | Alto | Realizar reuniones constantes con el usuario final para validar requerimientos clave. |
-| R006 | Documentación insuficiente | 40% | Medio | Establecer estándares de documentación desde el inicio y documentar cada iteración. |
-| R007 | Disponibilidad del equipo | 80% | Alto | Definir un cronograma realista y distribuir tareas según la carga académica. |
-| R008 | Resistencia al cambio | 50% | Medio | Incluir a los usuarios desde fases tempranas del desarrollo y ofrecer acompañamiento inicial. |
-| R009 | Curva de aprendizaje del sistema | 40% | Medio | Diseñar una interfaz amigable e incluir guía básica para los usuarios. |
-| R010 | Insatisfacción del cliente con el producto final | 30% | Alto | Validar entregas parciales con el cliente y permitir retroalimentación continua. |
-| R011 | Costos futuros de servidores y mantenimiento | 60% | Medio | Empezar con soluciones gratuitas o de bajo costo y evaluar migración progresiva. |
-| R012 | Disponibilidad de recursos y herramientas | 50% | Medio | Priorizar herramientas gratuitas u open source y prever requerimientos técnicos desde el inicio. |
-
-#### 9.1.18 Tamaño / Talla de historias de usuario
-
-El tamaño del producto se aborda de manera incremental, priorizando primero los módulos con mayor impacto operativo: seguridad, terceros, productos, inventario, pedidos y reportes básicos.
-
-##### 9.1.18.1 Tallaje del producto
-
-| Talla | Criterio |
-| --- | --- |
-| S | Cambio pequeño, validación simple o ajuste de interfaz. |
-| M | Funcionalidad con formulario, validaciones y persistencia básica. |
-| L | Flujo con múltiples reglas, integración entre módulos o efectos sobre inventario. |
-| XL | Funcionalidad transversal con seguridad, auditoría, reportes o concurrencia. |
-
-##### 9.1.18.2 Release Plan
-
-| Sprint | Actividad | Entregables asociados |
-| --- | --- | --- |
-| Sprint 1 | Configuración básica del sistema | Autenticación, terceros y validaciones base |
-| Sprint 2 | Gestión de inventario y pedidos | Catálogo, stock, reservas y flujo de pedidos |
-| Sprint 3 | Automatización y optimización | Alertas, notificaciones internas y reglas automáticas |
-| Sprint 4 | Reportes y análisis de datos | Reportes básicos por período, productos y clientes |
-| Sprint 5 | Expansión y mejoras futuras | Mejoras controladas sobre funcionalidades priorizadas |
-
-#### 9.1.19 Trade off de atributos de calidad
-
-El trade-off prioriza atributos que impactan directamente la operación y evolución del sistema. La arquitectura equilibra usabilidad para adopción, confiabilidad para proteger pedidos e inventario, seguridad para restringir acciones sensibles, rendimiento para operaciones frecuentes y mantenibilidad para sostener cambios en el tiempo.
-
-| Atributo de calidad | Prioridad |
-| --- | --- |
-| Experiencia de usuario / usabilidad | 1 |
-| Confiabilidad | 2 |
-| Disponibilidad | 3 |
-| Rendimiento | 4 |
-| Seguridad | 5 |
-| Capacidad para ser mantenido | 6 |
-| Escalabilidad | 7 |
-
-#### 9.1.20 Cuánto cuesta
-
-La solución se orienta a minimizar costos de licenciamiento mediante tecnologías open source, capas gratuitas y servicios de bajo costo. Las decisiones arquitectónicas priorizan herramientas con disponibilidad educativa o gratuita, evitando dependencias costosas y permitiendo una evolución incremental del sistema.
-
-| Elemento de costo | Estrategia de control |
-| --- | --- |
-| Licenciamiento | Uso de tecnologías open source o capas gratuitas. |
-| Infraestructura | Servicios freemium y despliegue incremental. |
-| Desarrollo | Priorización de MVP y funcionalidades críticas. |
-| Mantenimiento | Arquitectura modular, documentación viva y CI/CD. |
-
-### 9.2 Vista Lógica
+### 9.2 Vista lógica
 
 La vista lógica describe la organización interna del sistema desde sus responsabilidades principales. Para Ordexxa, esta vista se expresa mediante modelos por capas para backend y frontend.
 
@@ -922,39 +624,35 @@ La vista lógica describe la organización interna del sistema desde sus respons
 | Tipos y contratos | Interfaces TypeScript compartidas entre formularios, servicios y respuestas. |
 | Transversal | Componentes reutilizables, utilidades, configuración e internacionalización. |
 
-### 9.3 Vista de Despliegue / Vista de Desarrollo / Vista de Implementación
+### 9.3 Vista de desarrollo / implementación
 
-Esta vista muestra cómo se implementan y organizan los componentes y paquetes del sistema.
+Esta vista muestra cómo se implementan y organizan los componentes y paquetes del sistema, diferenciando backend y frontend.
 
-#### 9.3.1 Diagrama de componentes
-
-##### 9.3.1.1 Backend
+#### 9.3.1 Diagrama de componentes del backend
 
 ![Diagrama de componentes del backend](./docs/assets/DiagramaDeComponentesDelBackend.png)
 
 El backend se representa como un artefacto `jar` construido sobre Java 26 y Spring Boot 4.0.6, con dependencias principales de Spring Framework 7, Web MVC, WebFlux, Data JPA y PostgreSQL.
 
-##### 9.3.1.2 Frontend
+#### 9.3.2 Diagrama de componentes del frontend
 
 ![Diagrama de componentes del frontend](./docs/assets/DiagramaDeComponentesDelFrontend.png)
 
 El frontend se representa como una aplicación React + Vite + TypeScript, estructurada alrededor de componentes de interfaz, rutas, servicios HTTP, autenticación y comunicación con el API Gateway.
 
-#### 9.3.2 Diagrama de paquetes
-
-##### 9.3.2.1 Backend
+#### 9.3.3 Diagrama de paquetes del backend
 
 ![Diagrama de paquetes del backend](./docs/assets/DiagramaDePaquetesDelBackend.png)
 
 La organización del backend toma como referencia una estructura por `features`, con paquetes de aplicación, dominio, infraestructura y elementos transversales. La transacción base de implementación para Ordexxa es registrar proveedor.
 
-##### 9.3.2.2 Frontend
+#### 9.3.4 Diagrama de paquetes del frontend
 
 ![Diagrama de paquetes del frontend](./docs/assets/DiagramaDePaquetesDelFrontend.png)
 
 La organización del frontend agrupa la aplicación en `src`, `app`, `routes`, `layouts`, `features`, `shared`, `services`, `types`, `config`, `i18n` y `assets`, priorizando separación por funcionalidad y componentes reutilizables.
 
-### 9.4 Vista de Procesos
+### 9.4 Vista de procesos
 
 La vista de procesos describe la interacción temporal entre componentes durante la ejecución de una operación. En Ordexxa se documentan secuencias para backend y frontend alrededor de la transacción registrar proveedor.
 
@@ -969,45 +667,3 @@ La secuencia del backend describe el flujo desde el controlador REST hasta el ca
 ![Diagrama de secuencia del frontend](./docs/assets/DiagramaDeSecuenciaFrontend.png)
 
 La secuencia del frontend describe la interacción del usuario con la página de registrar proveedor, el formulario, las validaciones, el servicio HTTP, el cliente API y la respuesta visual al usuario.
-
-### 9.5 Vista Física / Vista de Implantación
-
-La vista física describe los elementos de infraestructura y despliegue que soportan la ejecución de Ordexxa.
-
-#### 9.5.1 Diagrama de despliegue
-
-![Diagrama de despliegue / arquitectura de referencia](./docs/assets/ArquitecturaDeReferencia.png)
-
-#### 9.5.2 Documentación de despliegue
-
-| Nodo / componente | Descripción |
-| --- | --- |
-| Navegador del usuario | Ejecuta el frontend web y permite la interacción de usuarios internos. |
-| Cloudflare WAF / CDN | Protege y acelera el acceso a la aplicación web. |
-| Frontend Web Ordexxa | Aplicación React + Vite + TypeScript servida como contenido web. |
-| API Gateway | Entrada única hacia los servicios backend. |
-| Identity Provider | Autenticación y autorización basada en roles. |
-| Backend Ordexxa | Servicio Spring Boot + Java 26 con lógica de negocio y APIs REST. |
-| PostgreSQL | Persistencia relacional de información operativa y trazabilidad. |
-| Redis | Caché de datos consultados con frecuencia. |
-| Resend | Envío de notificaciones operativas por correo. |
-| HashiCorp Vault | Gestión de secretos y credenciales. |
-| Prometheus + Grafana | Métricas, monitoreo y observabilidad del sistema. |
-
----
-
-## Referencias internas del repositorio
-
-| Archivo | Uso dentro del README |
-| --- | --- |
-| docs/assets/ArquetipoDeReferencia.png | Imagen del arquetipo de solución/referencia. |
-| docs/assets/ArquitecturaDeReferencia.png | Imagen de arquitectura de solución/referencia y despliegue. |
-| docs/assets/MapaDeEmpatia.png | Imagen de apoyo para actores y atributos de calidad. |
-| docs/assets/DiagramaDeComponentesDelBackend.png | Vista de componentes del backend. |
-| docs/assets/DiagramaDeComponentesDelFrontend.png | Vista de componentes del frontend. |
-| docs/assets/DiagramaDePaquetesDelBackend.png | Vista de paquetes del backend. |
-| docs/assets/DiagramaDePaquetesDelFrontend.png | Vista de paquetes del frontend. |
-| docs/assets/ModeloPorCapasBackend.png | Vista lógica por capas del backend. |
-| docs/assets/ModeloPorCapasFrontend.png | Vista lógica por capas del frontend. |
-| docs/assets/DiagramaDeSecuenciaBackend.png | Vista de procesos del backend. |
-| docs/assets/DiagramaDeSecuenciaFrontend.png | Vista de procesos del frontend. |
